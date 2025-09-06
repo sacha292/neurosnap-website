@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSnap - AI-Powered Seizure Prevention</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <style>
+        /* Prevent horizontal scrolling */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+            background: transparent;
+        }
+        /* Ensure all containers don't exceed viewport */
+        .container {
+            max-width: 100%;
+        }
+        /* Prevent any element from causing horizontal overflow */
+        * {
+            box-sizing: border-box;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
+        }
+        .neuron-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 5s linear forwards;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        .pulse-ring {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+            70% {
+                transform: scale(1.05);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+        }
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+        .btn-hover-effect {
+            transition: all 0.3s ease;
+        }
+        .btn-hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+    <!-- Hero Section with Vanta.js Background -->
+    <div id="hero" class="relative overflow-hidden hero-gradient text-white min-h-screen flex items-center" style="scrollbar-width: none; -ms-overflow-style: none;">
+        <div class="absolute inset-0 z-0" id="vanta-bg"></div>
+        <div class="container mx-auto px-6 py-24 relative z-10">
+            <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">NeuroSnap</h1>
+                <p class="text-xl md:text-2xl mb-10">The AI-powered wristband that detects and prevents seizures before they happen</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#how-it-works" class="bg-white text-purple-700 px-8 py-3 rounded-full font-semibold btn-hover-effect transition duration-300 w-full sm:w-auto text-center">How It Works</a>
+                    <a href="#technology" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold btn-hover-effect transition duration-300 w-full sm:w-auto text-center">Our Technology</a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+            <a href="#how-it-works" class="animate-bounce">
+                <i data-feather="chevron-down" class="w-10 h-10 text-white"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">How NeuroSnap Works</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Powered by N.A.M.I.S. – Neural Adaptive Monitoring & Intervention System</p>
+            </div>
+
+            <!-- Steps -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="activity" class="w-8 h-8 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">1. Multisensory Bio-Surveillance</h3>
+                    <p class="text-gray-600">Continuously monitors heart rate, movement, muscle activity, and skin conductance to detect early seizure signs.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="cpu" class="w-8 h-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">2. AI Seizure Prediction</h3>
+                    <p class="text-gray-600">N.A.M.I.S. learns your unique patterns and predicts seizures before they occur with increasing accuracy over time.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="zap" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">3. Gentle Intervention</h3>
+                    <p class="text-gray-600">Delivers painless electrical pulses to the wrist nerves to disrupt seizure activity before it fully develops.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-feather="alert-circle" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">4. Emergency Alerts</h3>
+                    <p class="text-gray-600">Notifies caregivers if the user becomes unresponsive, with location data and seizure details.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Deep Dive -->
+    <section id="technology" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">Our Advanced Technology</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Combining cutting-edge neuroscience with wearable tech</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <div class="relative">
+                        <div class="bg-purple-100 rounded-2xl p-8 shadow-lg">
+                            <h3 class="text-2xl font-bold mb-4">Sensor Fusion Technology</h3>
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-white p-4 rounded-lg">
+                                    <div class="flex items-center mb-2">
+                                        <div class="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center mr-2">
+                                            <i data-feather="heart" class="w-4 h-4 text-purple-600"></i>
+                                        </div>
+                                        <span class="font-medium">PPG Sensor</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Heart rate & oxygen monitoring</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <div class="flex items-center mb-2">
+                                        <div class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center mr-2">
+                                            <i data-feather="move" class="w-4 h-4 text-blue-600"></i>
+                                        </div>
+                                        <span class="font-medium">3D IMU</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Movement & orientation tracking</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <div class="flex items-center mb-2">
+                                        <div class="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center mr-2">
+                                            <i data-feather="activity" class="w-4 h-4 text-green-600"></i>
+                                        </div>
+                                        <span class="font-medium">sEMG</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Muscle activity monitoring</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <div class="flex items-center mb-2">
+                                        <div class="w-8 h-8 bg-red-200 rounded-full flex items-center justify-center mr-2">
+                                            <i data-feather="droplet" class="w-4 h-4 text-red-600"></i>
+                                        </div>
+                                        <span class="font-medium">EDA</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Skin conductance sensing</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Our multi-sensor fusion approach combines data from all sensors to create a comprehensive picture of your neurological state, reducing false alarms and improving detection accuracy.</p>
+                        </div>
+                        <div class="absolute -top-6 -right-6 w-32 h-32 bg-yellow-100 rounded-full flex items-center justify-center shadow-lg">
+                            <i data-feather="layers" class="w-12 h-12 text-yellow-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-4">N.A.M.I.S. AI Engine</h3>
+                    <p class="text-gray-600 mb-6">Our Neural Adaptive Monitoring & Intervention System uses deep learning to:</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <i data-feather="check" class="w-4 h-4 text-purple-600"></i>
+                                </div>
+                            </div>
+                            <span class="ml-3 text-gray-700">Learn your unique seizure patterns over time</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i data-feather="check" class="w-4 h-4 text-blue-600"></i>
+                                </div>
+                            </div>
+                            <span class="ml-3 text-gray-700">Detect subtle pre-seizure changes invisible to humans</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i data-feather="check" class="w-4 h-4 text-green-600"></i>
+                                </div>
+                            </div>
+                            <span class="ml-3 text-gray-700">Adapt intervention strategies based on effectiveness</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center">
+                                    <i data-feather="check" class="w-4 h-4 text-red-600"></i>
+                                </div>
+                            </div>
+                            <span class="ml-3 text-gray-700">Reduce false alarms through multi-signal correlation</span>
+                        </li>
+                    </ul>
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <i data-feather="bar-chart-2" class="w-5 h-5 text-purple-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-gray-600"><span class="font-semibold">Clinical results:</span> Early trials show 67% seizure prediction accuracy, with 30-minute advance warning in most cases.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Device Features -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">NeuroSnap Device Features</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Designed for comfort, reliability, and ease of use</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg transform hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                            <i data-feather="watch" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Compact Design</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">46×37 mm titanium shell with lightweight, breathable straps for all-day comfort.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i data-feather="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>
+                        <span>Available in multiple sizes for children and adults</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg transform hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i data-feather="battery" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Long Battery Life</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">7-day battery life with efficient power cycling and USB-C fast charging.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i data-feather="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>
+                        <span>30-minute charge provides a full day of use</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg transform hover:-translate-y-1 transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <i data-feather="droplet" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Water Resistant</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">IP67 waterproof rating for showering, swimming, and active lifestyles.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i data-feather="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>
+                        <span>Safe for use in up to 1 meter of water</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">Experience NeuroSnap</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">See how it works in real-time</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <div class="bg-gray-900 rounded-2xl p-8 shadow-2xl max-w-md mx-auto">
+                        <div class="relative">
+                            <!-- Device Screen -->
+                            <div class="bg-gray-800 rounded-xl p-6 mb-6">
+                                <div class="flex justify-between items-center mb-8">
+                                    <div class="text-white font-medium">N.A.M.I.S.</div>
+                                    <div class="text-green-400 text-sm">ACTIVE</div>
+                                </div>
+                                
+                                <!-- Status Indicators -->
+                                <div class="grid grid-cols-3 gap-4 mb-8">
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-2">
+                                            <i data-feather="activity" class="w-5 h-5 text-blue-300"></i>
+                                        </div>
+                                        <div class="text-xs text-gray-400">HR: <span class="text-white">72</span></div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-2">
+                                            <i data-feather="zap" class="w-5 h-5 text-purple-300"></i>
+                                        </div>
+                                        <div class="text-xs text-gray-400">EDA: <span class="text-white">2.1µS</span></div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-green-900 rounded-full flex items-center justify-center mx-auto mb-2">
+                                            <i data-feather="battery" class="w-5 h-5 text-green-300"></i>
+                                        </div>
+                                        <div class="text-xs text-gray-400">BAT: <span class="text-white">87%</span></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Alert Status -->
+                                <div class="bg-gray-700 rounded-lg p-4 mb-6">
+                                    <div class="flex items-center">
+                                        <div class="pulse-ring bg-orange-500 rounded-full w-3 h-3 mr-3"></div>
+                                        <div class="text-orange-300 text-sm">Monitoring neural activity</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Stimulation Button -->
+                                <button id="stimulate-btn" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-medium transition duration-300 flex items-center justify-center btn-hover-effect">
+                                    <i data-feather="zap" class="w-5 h-5 mr-2"></i>
+                                    Simulate Intervention
+                                </button>
+                            </div>
+                            
+                            <!-- Device Frame -->
+                            <div class="absolute inset-0 border-4 border-gray-700 rounded-2xl pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left">
+                    <div id="demo-text" class="transition-all duration-500">
+                        <h3 class="text-2xl font-bold mb-4">Real-time Seizure Intervention</h3>
+                        <p class="text-gray-600 mb-6">When N.A.M.I.S. detects a potential seizure, it initiates a gentle intervention sequence:</p>
+                        <ol class="list-decimal list-inside space-y-3 mb-8 text-gray-700">
+                            <li class="pl-2">Detects abnormal patterns across multiple sensors</li>
+                            <li class="pl-2">Confirms with secondary indicators to reduce false alarms</li>
+                            <li class="pl-2">Activates gentle electrical stimulation if risk is high</li>
+                            <li class="pl-2">Alerts caregiver if user becomes unresponsive</li>
+                        </ol>
+                        <p class="text-gray-600">Click the "Simulate Intervention" button to see how NeuroSnap responds to a detected seizure.</p>
+                    </div>
+                    
+                    <div id="stimulation-active" class="hidden transition-all duration-500">
+                        <div class="bg-orange-50 border-l-4 border-orange-500 p-4 mb-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i data-feather="alert-triangle" class="w-5 h-5 text-orange-500"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-orange-700">
+                                        <span class="font-medium">Seizure risk detected!</span> NeuroSnap is delivering gentle stimulation to help regulate neural activity.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-4">
+                                    <i data-feather="zap" class="w-5 h-5 text-orange-500"></i>
+                                </div>
+                                <h4 class="text-lg font-semibold">Neuromodulation Active</h4>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
+                                    <span class="text-sm text-gray-600">Stimulating median nerve at 0.8mA</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
+                                    <span class="text-sm text-gray-600">Pattern: 50Hz bursts for 30 seconds</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
+                                    <span class="text-sm text-gray-600">Monitoring response to therapy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Answers to common questions about NeuroSnap</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <!-- FAQ Item 1 -->
+                <div class="mb-6" data-aos="fade-up" data-aos-delay="100">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <h3 class="text-lg font-semibold">Is all this technology really feasible in a wristband?</h3>
+                        <i data-feather="chevron-down" class="w-5 h-5 text-purple-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-6 rounded-b-lg border-t border-gray-200">
+                        <p class="text-gray-600 mb-4">Yes! Modern wearables like the Empatica Embrace watch already integrate multiple biosensors (EDA, motion, PPG) in a compact form. NeuroSnap uses:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li>Multi-purpose components (electrodes for both sensing and stimulation)</li>
+                            <li>Miniaturized IMU chips combining accelerometer/gyroscope</li>
+                            <li>Thin, high-density batteries</li>
+                            <li>Smart layout optimization</li>
+                        </ul>
+                        <p class="text-gray-600 mt-4">The 50×40mm size is comparable to standard smartwatches, making it comfortable for all-day wear.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="mb-6" data-aos="fade-up" data-aos-delay="200">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <h3 class="text-lg font-semibold">How does wrist stimulation actually stop seizures?</h3>
+                        <i data-feather="chevron-down" class="w-5 h-5 text-purple-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-6 rounded-b-lg border-t border-gray-200">
+                        <p class="text-gray-600 mb-4">Scientific research shows that stimulating peripheral nerves can modulate brain activity:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li>The FDA-cleared Cala device uses wrist nerve stimulation to reduce tremors</li>
+                            <li>Vagus nerve stimulators (implanted in chest) have been used for decades to treat epilepsy</li>
+                            <li>Recent studies show transcutaneous nerve stimulation can reduce seizure frequency</li>
+                        </ul>
+                        <p class="text-gray-600 mt-4">NeuroSnap's gentle pulses engage neural circuits that can disrupt seizure activity before it fully develops.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="mb-6" data-aos="fade-up" data-aos-delay="300">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <h3 class="text-lg font-semibold">What about false alarms or missed seizures?</h3>
+                        <i data-feather="chevron-down" class="w-5 h-5 text-purple-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-6 rounded-b-lg border-t border-gray-200">
+                        <p class="text-gray-600 mb-4">N.A.M.I.S. uses multi-sensor correlation and personalized learning to improve accuracy:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li>Combines multiple signals (HR, movement, EDA, EMG) to reduce false positives</li>
+                            <li>Learns each user's unique patterns over time (e.g., distinguishes exercise from seizures)</li>
+                            <li>Allows manual override if conscious</li>
+                            <li>Clinical studies show similar systems achieve ~67% prediction accuracy</li>
+                        </ul>
+                        <p class="text-gray-600 mt-4">While not perfect, it's significantly better than chance and continuously improves with use.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="mb-6" data-aos="fade-up" data-aos-delay="400">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                        <h3 class="text-lg font-semibold">Is the electrical stimulation safe and comfortable?</h3>
+                        <i data-feather="chevron-down" class="w-5 h-5 text-purple-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden bg-white p-6 rounded-b-lg border-t border-gray-200">
+                        <p class="text-gray-600 mb-4">Absolutely. NeuroSnap uses very low-current pulses (0.1–2.0 mA) that feel like a mild tingling:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li>Similar to TENS therapy used for decades</li>
+                            <li>Below pain threshold (most users describe it as a gentle buzz)</li>
+                            <li>Skin-friendly electrodes minimize irritation</li>
+                            <li>Adjustable intensity based on user preference</li>
+                        </ul>
+                        <p class="text-gray-600 mt-4">In trials of similar devices, the most common side effect was mild skin irritation in some users (about 35%), with no serious adverse events.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 hero-gradient text-white">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-6">Ready to experience NeuroSnap?</h2>
+                <p class="text-xl mb-10">Join our waitlist to be among the first to try this revolutionary seizure prevention technology.</p>
+                <form class="max-w-md mx-auto">
+                    <div class="flex flex-col sm:flex-row">
+                        <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-t-lg sm:rounded-l-lg sm:rounded-tr-none focus:outline-none text-gray-800">
+                        <button type="submit" class="bg-purple-800 hover:bg-purple-900 px-6 py-3 rounded-b-lg sm:rounded-r-lg sm:rounded-bl-none font-semibold transition duration-300 btn-hover-effect">Join Waitlist</button>
+                    </div>
+                </form>
+                <p class="text-sm mt-4 text-purple-200">We respect your privacy. Your information will never be shared.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">NeuroSnap</h3>
+                    <p class="text-gray-400">The AI-powered wristband that detects and prevents seizures before they happen.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#how-it-works" class="text-gray-400 hover:text-white transition duration-300">How It Works</a></li>
+                        <li><a href="#technology" class="text-gray-400 hover:text-white transition duration-300">Technology</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Features</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Press</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                    <div class="mt-6">
+                        <a href="#" class="text-sm text-gray-400 hover:text-white transition duration-300">Privacy Policy</a>
+                        <span class="mx-2">•</span>
+                        <a href="#" class="text-sm text-gray-400 hover:text-white transition duration-300">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 NeuroSnap Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+
+            // Initialize Feather Icons
+            if (typeof feather !== 'undefined') {
+                feather.replace();
+            }
+
+            // Vanta.js Background - Wait for DOM to be fully loaded
+            setTimeout(() => {
+                if (typeof VANTA !== 'undefined') {
+                    VANTA.GLOBE({
+                        el: "#vanta-bg",
+                        mouseControls: true,
+                        touchControls: true,
+                        gyroControls: false,
+                        minHeight: 200.00,
+                        minWidth: 200.00,
+                        scale: 1.00,
+                        scaleMobile: 1.00,
+                        color: 0x6e8efb,
+                        backgroundColor: 0xa777e3,
+                        size: 1.20
+                    });
+                }
+            }, 100);
+
+            // FAQ Toggle
+            document.querySelectorAll('.faq-toggle').forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const icon = button.querySelector('i');
+                    
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+
+            // Interactive Demo
+            const stimulateBtn = document.getElementById('stimulate-btn');
+            const demoText = document.getElementById('demo-text');
+            const stimulationActive = document.getElementById('stimulation-active');
+
+            if (stimulateBtn) {
+                stimulateBtn.addEventListener('click', () => {
+                    demoText.classList.add('hidden');
+                    stimulationActive.classList.remove('hidden');
+                    
+                    // Reset after 5 seconds
+                    setTimeout(() => {
+                        demoText.classList.remove('hidden');
+                        stimulationActive.classList.add('hidden');
+                    }, 5000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
